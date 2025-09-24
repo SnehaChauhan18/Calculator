@@ -1,0 +1,42 @@
+<!--Step 01: Basic HTML. We need an input box, a button, and an empty list--> 
+
+<h2>My Todo App</h2>
+<input id="taskInput" placeholder="Enter task" />
+<button id="addBtn"> Add Task</button>
+<ul id="taskList"></ul>
+
+<!--Step 02: Select Elements in JavaScript. We grab these elements so we can use them-->
+
+<script>
+    let input=document.getElementById("taskInput");
+    let addBtn=document.getElementById("addBtn");
+    let list=document.getElementById("taskList");
+
+//<!--Step 03: Add a Function to create Tasks. This function will take input and add it as a new <li>-->
+
+    function addTask(){
+        let taskText = input.value; //get what user typed
+
+        if(taskText === ""){
+            alert("Please enter a task");
+            return;
+        }
+        let li = document.createElement("li"); //make <li>
+            li.textContent = taskText; //set text
+
+        // delete button for each task
+        let delBtn = document.createElement("button");
+        delBtn.textContent = "X";
+        delBtn.addEventListener("click", function(){
+            list.removeChild(li);
+        });
+        li.appendChild(delBtn); //add delete button inside li
+        list.appendChild(li); //add li to ul
+
+        input.value = ""; //clear input
+    }
+
+// <!--Step 04: Add Event Listener to button. We connect the function with the button-->
+
+addBtn.addEventListener("click", addTask);
+</script>

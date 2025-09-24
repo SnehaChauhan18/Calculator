@@ -1,0 +1,153 @@
+<!-- Live Counter App -->
+
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Live Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            margin-top: 50px;
+        }
+
+        #counter {
+            font-size: 2rem;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        input {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1> Live Counter</h1>
+    <p id="counter">0</p>
+
+    <label>Step: <input type="number" id="stepInput" value="1"></label>
+    <br><br>
+
+    <button id="increaseBtn"> + Increase</button>
+    <button id="decreaseBtn"> - Decrease</button>
+    <button id="resetBtn"> Reset</button>
+
+    <script>
+        let counter = document.getElementById("counter");
+        let increaseBtn = document.getElementById("increaseBtn");
+        let decreaseBtn = document.getElementById("decreaseBtn");
+        let resetBtn = document.getElementById("resetBtn");
+        let stepInput = document.getElementById("stepInput");
+
+        // Load saved value from localStorage or start from 0
+        let count1 = parseInt(localStorage.getItem("count")) || 0;
+
+        let count = 0;
+
+        // Function to update UI and color
+        function updateCounter() {
+            counter.innerText = count;
+
+            if (count > 0) {
+                counter.style.color = "green";
+            } else if (count < 0) {
+                counter.style.color = "red";
+            } else {
+                counter.style.color = "black";
+            }
+
+
+            // save current value in localStorage
+            localStorage.setItem("count", count);
+
+        }
+
+        // Increase
+        increaseBtn.addEventListener("click", function () {
+            let step = parseInt(stepInput.value) || 1; //use input or default 1
+            count += step;
+            updateCounter();
+        });
+
+        // Decrease
+        decreaseBtn.addEventListener("click", function () {
+            let step = parseInt(stepInput.value) || 1;
+            count -= step;
+            updateCounter();
+        });
+
+        // Reset
+        resetBtn.addEventListener("click", function () {
+            count = 0;
+            updateCounter;
+        });
+
+        // Show initial color
+        updateCounter();
+
+        // Initial update
+        updateCounter();
+
+        // Initial update (to apply saved value)
+        updateCouonter();
+    </script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Counter with LocalStorage</title>
+</head>
+<body>
+  <h2>Counter App</h2>
+  <p id="counter">0</p>
+  <button id="increase">Increase</button>
+  <button id="decrease">Decrease</button>
+  <button id="reset">Reset</button>
+
+  <script>
+    // 1. Load saved value (if exists)
+    let count = parseInt(localStorage.getItem("count")) || 0;
+    let counterDisplay = document.getElementById("counter");
+    counterDisplay.textContent = count;
+
+    // 2. Function to update UI + save
+    function updateCounter() {
+      counterDisplay.textContent = count;
+      localStorage.setItem("count", count); // save to localStorage
+    }
+
+    // 3. Event listeners
+    document.getElementById("increase").addEventListener("click", function() {
+      count++;
+      updateCounter();
+    });
+
+    document.getElementById("decrease").addEventListener("click", function() {
+      count--;
+      updateCounter();
+    });
+
+    document.getElementById("reset").addEventListener("click", function() {
+      count = 0;
+      updateCounter();
+    });
+  </script>
+</body>
+</html>

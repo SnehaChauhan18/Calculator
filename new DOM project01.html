@@ -1,0 +1,93 @@
+<!-- Form Vlidation + Button Color Changer -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Project</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            font-size: 16xp;
+            font-weight: bold;
+        }
+
+        #colorBtn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2> Form Validation + Button Color Changer</h2>
+    <!-- Form -->
+    <form id="myForm">
+        <label>Name:</label>
+        <input type="text" id="name"><br>
+        <small id="nameError" class="error"></small>
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="message"></p>
+
+    <!-- Color Changing Button -->
+    <button id="colorBtn"> Click Me to Change Color</button>
+
+    <script>
+        //Form Validation
+        let form = document.getElementById("myForm");
+        let nameInput = document.getElementById("name");
+        let emailInput = document.getElementById("email");
+        let nameError = document.getElementById("nameError");
+        let emailError = document.getElementById("emailError");
+        let message = document.getElementById("message");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault(); //stop form refresh
+            let valid = true;
+
+            // Name validation
+            if (nameInput.value.trim() === "") {
+                nameError.textContent = "Name is required!";
+                valid = false;
+            } else {
+                nameError.textContent = "";
+            }
+
+            // Final message
+            if (valid) {
+                message.textContent = "Form submitted successfully!";
+                message.className = "success";
+            } else {
+                message.textContent = "";
+            }
+        });
+
+        // COLOR CHANGING BUTTON
+        let colorBtn = document.getElementById("colorBtn");
+        colorBtn.addEventListener("click", function () {
+            let colors = ["red", "green", "blue", "purple", "orange", "pink"];
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+            colorBtn.style.backgroundColor = randomColor;
+        });
+    </script>
+</body>
+
+</html>

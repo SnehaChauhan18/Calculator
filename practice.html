@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title> DOM Practice </title>
+    </head>
+    <body>
+        <h1> DOM Practice </h1>
+        <!-- Step 1: Existing Element-->
+         <p id="demo">Hello DOM</p>
+
+        <!--Step 4: Button for event-->
+        <button id="btn"> Click Me</button>
+
+        <script>
+            // Step 1: Select element
+            let para = document.getElementById("demo");
+            console.log("Selected element:", para);
+
+            // Step 2: Create new element
+            let h2 = document.createElement("h2");
+            h2.textContent = "I am new here";
+            document.body.appendChild(h2);
+
+            // Step 3: Change text/ content
+            para.textContent = "Text Updated!";
+
+            // Step 4: Add event to button
+            let btn = document.getElementById("btn");
+            btn.addEventListener("click", function(){
+                alert("Button was clicked!");
+
+            // Step 5: Remove element on click
+            para.remove();
+            });
+        </script>
+    </body>
+</html>

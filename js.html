@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input id="task" placeholder="Enter task" />
+    <button id="add">Add Task</button>
+    <ul id="list"></ul>
+</body>
+<script>
+
+    let input = document.getElementById("task");
+    let addBtn = document.getElementById("add");
+    let list = document.getElementById("list");
+
+    addBtn.addEventListener("click", function () {
+        let li = document.createElement("li"); // make <li>
+        li.textContent = input.value;          // set text
+        list.appendChild(li);                  // add to list
+        input.value = "";                      // clear input
+    });
+</script>
+
+
+</html>

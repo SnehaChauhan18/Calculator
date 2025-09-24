@@ -1,0 +1,92 @@
+<!-- DOM Manipulation -->
+<!-- Styling Elements (you can directly change style from JS) -->
+<!-- 
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Test</title>
+  <style>
+    .highlight {
+      color: blue;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <p id="text">Hello World!</p>
+  <img id="photo" src="wallpaper 1.webp">
+  <div id="box"></div>
+
+  <ul id="list">
+    <li>Apple</li>
+    <li>Mango</li>
+    <li>Banana</li>
+    <li>Orange</li>
+  </ul>
+  <script>
+    let p = document.getElementById("text");
+    // p.style.color = "red"; //Changes text color
+    p.style.fontSize = "20px"; //Changes the font size
+    p.classList.add("highlight"); //Adds blue + bold
+    // p.classList.remove("highlight"); //Remove it
+
+    let img = document.getElementById("photo");
+    img.setAttribute("src", "header-image.jpeg"); //change image
+    console.log(img.getAttribute("src")); // "new.jpg"
+
+    let box = document.getElementById("box");
+    box.innerText = "Sneha"; //just text
+    box.innerHTML = "<b>Sneha</b>"; //Bold Sneha
+
+    let ul = document.getElementById("list");
+    console.log(ul.children); //All li
+    console.log(ul.firstElementChild.textContent); //Apple
+    console.log(ul.lastElementChild.textContent); //Banana
+    console.log(ul.children[1].nextElementSibling.textContent); //Banana
+  </script>
+</body>
+</html> -->
+
+<!-- Event Handling -->
+
+<!DOCTYPE html>
+<html></html>
+<head>
+  <title>Test</title>
+</head>
+<!-- <button id="btn"> Click Me</button>
+<input id="name" placeholder="Type here">
+<button id="btn">Click Me Please</button>
+<form id="myForm">
+  <input type="text" placeholder="name">
+  <button type="submit">Submit</button>
+</form> -->
+<div id="parent" style="padding:20px; background:lightblue">
+  parent
+  <button id="child"> Child</button>
+</div>
+<body>
+  <script>
+    // document.getElementById("btn").addEventListener("click", function(){
+    //   alert("Button Clicked!")
+    // });
+
+    // document.getElementById("name").addEventListener("keydown", () => console.log("key pressed"));
+    // document.getElementById("name").addEventListener("change", () => console.log("Input changed"));
+    // window.addEventListener("scroll", () => console.log("Page scrolling"));
+
+    // document.getElementById("btn").addEventListener("click", function(e){
+    //   console.log(e.target); //The button
+    // });
+
+    // document.getElementById("myForm").addEventListener("submit", function(e){
+    //   e.preventDefault();
+    //   alert("Form Submitted!");
+    // });
+
+    document.getElementById("parent").addEventListener("click", () => alert("Parent clicked!"));
+    document.getElementById("child").addEventListener("click", () => ("child clicked!"));
+  </script>
+</body>
+</html>
